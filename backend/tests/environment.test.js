@@ -1,4 +1,4 @@
-const { validateEnv } = require('../src/config/environment');
+const { validateEnv, parseCorsOrigins } = require('../src/config/environment');
 
 const original = { ...process.env };
 
@@ -34,5 +34,20 @@ describe('validateEnv', () => {
         process.env.JWT_SECRET = 'f3'.repeat(32);
         process.env.NODE_ENV = 'production';
         expect(validateEnv).not.toThrow();
+    });
+});
+
+describe('parseCorsOrigins', () => {
+    it('strips trailing slashes from a single origin', () => {
+        expect(parseCorsOrigins('https://my-app.vercel.app/')).toBe('https://my-app.vercel.app');
+    });
+
+    it('supports multiple comma-separated origins', () => {
+        expect(parseCorsOrigins('https://my-app.vercel.app/, http://localhost:3000/'))
+            .toEqual(['https://my-app.vercel.app', 'http://localhost:3000']);
+    });
+
+    it('falls back to localhost:3000 when empty', () => {
+        expect(parseCorsOrigins('')).toBe('http://localhost:3000');
     });
 });

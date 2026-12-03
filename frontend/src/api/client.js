@@ -6,7 +6,7 @@ import config from '../utils/config';
  */
 const apiClient = axios.create({
     baseURL: config.apiUrl,
-    timeout: 10000,
+    timeout: 60000,
     headers: {
         'Content-Type': 'application/json',
     },

@@ -22,6 +22,18 @@ const validateEnv = () => {
     }
 };
 
+const parseCorsOrigins = (raw) => {
+    const origins = (raw || 'http://localhost:3000')
+        .split(',')
+        .map((url) => url.trim().replace(/\/+$/, ''))
+        .filter(Boolean);
+
+    if (origins.length <= 1) {
+        return origins[0] || 'http://localhost:3000';
+    }
+    return origins;
+};
+
 const config = {
     env: process.env.NODE_ENV || 'development',
     isDevelopment: process.env.NODE_ENV === 'development',
@@ -44,7 +56,7 @@ const config = {
 
     // CORS
     cors: {
-        origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+        origin: parseCorsOrigins(process.env.FRONTEND_URL),
         credentials: true,
     },
 
@@ -59,4 +71,4 @@ const config = {
     },
 };
 
-module.exports = { config, validateEnv };
+module.exports = { config, validateEnv, parseCorsOrigins };
